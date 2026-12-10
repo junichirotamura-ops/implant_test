@@ -177,11 +177,14 @@
             font-weight: 700;
         }
 
-        /* Case Filter Active State */
-        .case-tab.active {
-            background-color: #132640;
-            color: #C5A059;
-            border-color: #132640;
+        /* 症例一覧ウォール：縦書きカテゴリー帯 ＆ 縦中横（数字2桁対応） */
+        .writing-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+        }
+        .tcy {
+            text-combine-upright: all;
+            -webkit-text-combine: horizontal;
         }
 
         /* Hero Cinematic Slow Zoom (Ken Burns Effect) */
@@ -1204,352 +1207,442 @@
         </section>
 
         <!-- =========================================================
-             7. BEFORE & AFTER CASE GALLERY
-             （1症例につきBefore/Afterを横並びにした1つの統合比較ビジュアル・限定解除4要件網羅）
+             7. BEFORE & AFTER CASE WALL
+             （15症例一覧ウォール：2:3上下結合画像 × 左縦書き帯・Before/Afterラベル自動生成 × 中央Instagram誘導）
              ========================================================= -->
-        <section class="py-24 md:py-36 bg-surface border-b border-slate-200/80" id="cases-and-links">
-            <div class="w-full max-w-[1600px] mx-auto px-4 md:px-10 lg:px-16">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end mb-10 reveal-up">
-                    <div class="lg:col-span-7">
-                        <p class="font-en text-[11px] font-bold tracking-[0.3em] text-champagne-600 uppercase mb-2.5">CLINICAL CASE ARCHIVES IN FUKUYAMA</p>
-                        <h2 class="font-mincho heading-section font-bold text-navy-950">
-                            <span class="inline-block">福山市の術式別</span> <span class="inline-block">Before &amp; After</span> <span class="inline-block">症例実績</span>
+        <section class="py-24 md:py-36 bg-navy-950 text-white bg-arch-grid-dark border-b border-champagne-400/25 relative overflow-hidden" id="cases-and-links">
+            <div class="w-full max-w-[1600px] mx-auto px-4 md:px-10 lg:px-16 relative z-10">
+
+                <!-- ヘッダー領域 ＋ 右上シャンパンゴールド実績エンブレム -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12 reveal-up relative">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2.5 mb-3">
+                            <span class="w-2 h-2 bg-champagne-400 inline-block"></span>
+                            <span class="font-en text-[11px] font-bold tracking-[0.28em] text-champagne-400 uppercase">CLINICAL CASE ARCHIVES</span>
+                            <span class="text-white/25">|</span>
+                            <span class="text-xs font-bold text-champagne-200 tracking-wider">症例一覧</span>
+                        </div>
+                        <h2 class="font-mincho heading-section font-bold text-white mb-3">
+                            <span class="inline-block">エビデンスに基づいた</span><span class="inline-block text-champagne-300">インプラント実績</span>
                         </h2>
+                        <p class="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed">
+                            奥歯1本の欠損から、骨造成（GBR・ソケットリフト）・歯肉形成を伴う難症例まで、多数の臨床経験に基づいた事例を紹介します。
+                        </p>
                     </div>
-                    <p class="lg:col-span-5 text-xs sm:text-sm md:text-base text-slate-600 lg:text-right">
-                        術前・術後の状態を1つの比較ビジュアルにまとめました。治療内容・期間・回数・費用・リスクを明記しています。
-                    </p>
+
+                    <!-- 実績エンブレムバッジ（PCではグリッド右上に重なる重厚なゴールドメダル風デザイン） -->
+                    <div class="self-end md:self-auto lg:mb-[-34px] lg:mr-2 relative z-30 shrink-0">
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full bg-gradient-to-br from-[#F3ECE0] via-[#D6BE96] to-[#8F6C2E] p-[3px] shadow-[0_18px_45px_rgba(0,0,0,0.65)]">
+                            <div class="w-full h-full rounded-full bg-gradient-to-b from-[#FAF7F0] via-[#E5D6BC] to-[#C5A059] border border-navy-950/20 flex flex-col items-center justify-center text-navy-950 text-center px-2">
+                                <span class="font-en text-[9px] sm:text-[10px] font-extrabold tracking-[0.18em] text-navy-900">OSSTEM認定</span>
+                                <span class="text-[10px] sm:text-[11px] font-bold text-navy-950 mt-0.5">累計症例実績</span>
+                                <div class="flex items-baseline justify-center leading-none mt-1">
+                                    <span class="font-en text-2xl sm:text-3xl md:text-[34px] font-extrabold tracking-tight text-navy-950">400</span>
+                                    <span class="text-[10px] sm:text-xs font-extrabold text-navy-900 ml-0.5">例+</span>
+                                </div>
+                                <span class="w-10 h-px bg-navy-950/30 my-1"></span>
+                                <span class="text-[9px] font-bold text-navy-900 tracking-wider">臨床経験20年以上</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- オペ種類別 フィルタータブ -->
-                <div class="flex flex-wrap gap-2 mb-10 reveal-up" role="tablist" aria-label="インプラント術式別フィルター">
-                    <button type="button" class="case-tab active px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border border-slate-300 bg-white text-navy-950 transition-colors" data-filter="all">
-                        すべて表示（6症例）
-                    </button>
-                    <button type="button" class="case-tab px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border border-slate-300 bg-white text-navy-950 hover:border-navy-950 transition-colors" data-filter="gbr">
-                        骨造成（GBR）
-                    </button>
-                    <button type="button" class="case-tab px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border border-slate-300 bg-white text-navy-950 hover:border-navy-950 transition-colors" data-filter="socket">
-                        上顎洞挙上（ソケットリフト）
-                    </button>
-                    <button type="button" class="case-tab px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border border-slate-300 bg-white text-navy-950 hover:border-navy-950 transition-colors" data-filter="gingiva">
-                        歯肉形成（APF・FGG）
-                    </button>
-                    <button type="button" class="case-tab px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border border-slate-300 bg-white text-navy-950 hover:border-navy-950 transition-colors" data-filter="flapless">
-                        フラップレス1回法
-                    </button>
+                <!-- 15症例ウォール本体（PC：5列×3段 ／ スマホ：3列×5段 で余りマスゼロ） -->
+                <div class="relative reveal-up">
+                    <div class="grid grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3.5 md:gap-4 lg:gap-5">
+
+                        <!-- CASE 01 (No.005042：40代男性・下顎1本・フラップレス1回法) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/005042.php?karte=005042" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">切らないフラップレス</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case01.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case01.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+01+(005042)%0ABefore+%2F+After';}"
+                                     alt="症例005042 切らないフラップレス1回法 40代男性・下顎奥歯1本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">フラップレス1回法</span>
+                                        <span class="hidden sm:block text-slate-200">40代男性・下顎1本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 02 (No.006204：40代女性・下顎2本・GBR＋抜歯即時埋入1回法) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/006204.php?karte=006204" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">抜歯即時埋入・<span class="tcy">1</span>回法</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case02.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case02.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+02+(006204)%0ABefore+%2F+After';}"
+                                     alt="症例006204 GBRを伴う抜歯即時埋入・1回法 40代女性・下顎奥歯2本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">抜歯即時＋GBR</span>
+                                        <span class="hidden sm:block text-slate-200">40代女性・下顎2本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 03 (No.001729：60代女性・上顎1本・上顎洞底挙上術) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/001729.php?karte=001729" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">上顎の骨不足に対応</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case03.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case03.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+03+(001729)%0ABefore+%2F+After';}"
+                                     alt="症例001729 上顎洞底挙上術（ソケットリフト） 60代女性・上顎奥歯1本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">ソケットリフト</span>
+                                        <span class="hidden sm:block text-slate-200">60代女性・上顎1本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 04 (No.001504：40代女性・上顎1本・GBR＋APF) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/001504.php?karte=001504" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">骨造成（GBR）<span class="tcy">1</span>本</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case04.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case04.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+04+(001504)%0ABefore+%2F+After';}"
+                                     alt="症例001504 骨造成（GBR）と歯肉弁根尖側移動術 40代女性・上顎奥歯1本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">GBR＋歯肉形成</span>
+                                        <span class="hidden sm:block text-slate-200">40代女性・上顎1本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 05 (No.001163：50代女性・下顎1本・GBR＋歯肉移植) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/001163.php?karte=001163" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">骨造成・歯肉移植</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case05.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case05.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+05+(001163)%0ABefore+%2F+After';}"
+                                     alt="症例001163 骨造成（GBR）と歯肉移植（FGG） 50代女性・下顎奥歯1本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">GBR＋歯肉移植</span>
+                                        <span class="hidden sm:block text-slate-200">50代女性・下顎1本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 06 (No.004744：50代女性・上顎1本・フラップレス＋上顎洞底挙上術) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/004744.php?karte=004744" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">低侵襲の上顎洞挙上</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case06.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case06.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+06+(004744)%0ABefore+%2F+After';}"
+                                     alt="症例004744 フラップレス1回法と上顎洞底挙上術 50代女性・上顎奥歯1本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">ソケット＋フラップレス</span>
+                                        <span class="hidden sm:block text-slate-200">50代女性・上顎1本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 07 (No.005827：70代男性・下顎1本・FGG歯肉移植＋フラップレス) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/005827.php?karte=005827" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">歯肉移植×フラップレス</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case07.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case07.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+07+(005827)%0ABefore+%2F+After';}"
+                                     alt="症例005827 FGG（歯肉移植）を併用したフラップレス1回法 70代男性・下顎奥歯1本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">FGG＋フラップレス</span>
+                                        <span class="hidden sm:block text-slate-200">70代男性・下顎1本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 08 (No.005304：60代女性・上顎2本・上顎洞＋GBR＋歯肉移植＋フラップレス＋APF) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/005304.php?karte=005304" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">複合難症例への対応</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case08.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case08.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+08+(005304)%0ABefore+%2F+After';}"
+                                     alt="症例005304 上顎洞底挙上術・GBR・歯肉移植・フラップレス複合処置 60代女性・上顎奥歯2本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">上顎洞＋GBR＋移植</span>
+                                        <span class="hidden sm:block text-slate-200">60代女性・上顎2本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 09 (No.003179：50代女性・上下2本・上顎洞＋GBR＋歯肉移植＋APF) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/003179.php?karte=003179" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">上下同時の複合治療</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case09.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case09.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+09+(003179)%0ABefore+%2F+After';}"
+                                     alt="症例003179 上顎洞底挙上術・GBR・歯肉移植を伴う上下複合処置 50代女性・上下奥歯2本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">ソケット＋GBR併用</span>
+                                        <span class="hidden sm:block text-slate-200">50代女性・上下2本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 10 (No.005818：20代男性・下顎1本・抜歯待時＋GBR＋APF) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/005818.php?karte=005818" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none"><span class="tcy">20</span>代の奥歯<span class="tcy">1</span>本回復</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case10.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case10.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+10+(005818)%0ABefore+%2F+After';}"
+                                     alt="症例005818 抜歯待時・骨造成（GBR）・歯肉形成 20代男性・下顎奥歯1本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">抜歯待時＋GBR</span>
+                                        <span class="hidden sm:block text-slate-200">20代男性・下顎1本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 11 (No.005566：30代男性・下顎1本・抜歯待時＋APF) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/005566.php?karte=005566" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none"><span class="tcy">30</span>代の抜歯待時症例</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case11.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case11.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+11+(005566)%0ABefore+%2F+After';}"
+                                     alt="症例005566 抜歯待時インプラント処置・歯肉形成 30代男性・下顎奥歯1本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">抜歯待時＋歯肉形成</span>
+                                        <span class="hidden sm:block text-slate-200">30代男性・下顎1本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 12 (No.006257：60代女性・上顎3本・上顎洞底挙上術＋GBR) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/006257.php?karte=006257" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">上顎<span class="tcy">3</span>本の骨造成治療</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case12.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case12.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+12+(006257)%0ABefore+%2F+After';}"
+                                     alt="症例006257 上顎洞底挙上術と骨造成（GBR） 60代女性・上顎奥歯3本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">上顎洞挙上＋GBR</span>
+                                        <span class="hidden sm:block text-slate-200">60代女性・上顎3本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 13 (No.001954：60代女性・上下4本・即時埋入即時荷重＋GBR＋APF) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/001954.php?karte=001954" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none">即時荷重・上下<span class="tcy">4</span>本</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case13.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case13.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+13+(001954)%0ABefore+%2F+After';}"
+                                     alt="症例001954 即時荷重1回法と骨造成（GBR） 60代女性・上下奥歯4本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">即時埋入荷重＋GBR</span>
+                                        <span class="hidden sm:block text-slate-200">60代女性・上下4本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 14 (No.000204：70代男性・下顎5本・抜歯待時＋GBR＋歯肉移植＋APF) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/000204.php?karte=000204" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none"><span class="tcy">5</span>本の多数歯咬合再建</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case14.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case14.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+14+(000204)%0ABefore+%2F+After';}"
+                                     alt="症例000204 抜歯待時・骨造成（GBR）・歯肉移植 70代男性・下顎奥歯5本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">GBR＋歯肉移植5本</span>
+                                        <span class="hidden sm:block text-slate-200">70代男性・下顎5本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- CASE 15 (No.002658：80代女性・上下2本・抜歯待時＋GBR＋APF) -->
+                        <a href="https://www.nakamura-sika.net/implant-case/002658.php?karte=002658" class="group flex bg-navy-900 border border-white/15 hover:border-champagne-400 transition-all shadow-lg overflow-hidden">
+                            <div class="w-5 sm:w-7 md:w-8 bg-[#162942] border-r border-white/10 flex items-center justify-center py-1.5 shrink-0">
+                                <span class="writing-vertical text-[9px] sm:text-[11px] md:text-xs font-bold text-slate-100 group-hover:text-champagne-300 transition-colors tracking-wider leading-none"><span class="tcy">80</span>代からの機能回復</span>
+                            </div>
+                            <div class="relative flex-1 aspect-[2/3] bg-navy-950 overflow-hidden">
+                                <img src="images/case15.jpg"
+                                     onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/case15.jpeg';}else{this.onerror=null;this.src='https://placehold.co/500x750/132640/D6BE96?text=CASE+15+(002658)%0ABefore+%2F+After';}"
+                                     alt="症例002658 骨造成（GBR）と歯肉形成を伴う抜歯待時処置 80代女性・上下奥歯2本のインプラント症例 Before After"
+                                     width="500" height="750" loading="lazy" decoding="async"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 bg-gradient-to-b from-transparent via-navy-950/80 to-transparent pointer-events-none"></div>
+                                <div class="absolute inset-x-0 top-1/2 h-px bg-white/30 pointer-events-none"></div>
+                                <span class="absolute top-0 right-0 bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5">Before</span>
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between pl-1.5 sm:pl-2.5">
+                                    <div class="text-[7px] sm:text-[9px] md:text-[10px] leading-tight text-white/95 font-medium drop-shadow pr-1 truncate">
+                                        <span class="block font-bold">抜歯待時＋GBR</span>
+                                        <span class="hidden sm:block text-slate-200">80代女性・上下2本</span>
+                                    </div>
+                                    <span class="bg-white/95 text-navy-950 font-en text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 shrink-0">After</span>
+                                </div>
+                            </div>
+                        </a>
+
+                    </div>
                 </div>
 
-                <!-- 症例カードグリッド（1症例につき1つの統合比較ビジュアル） -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 reveal-up">
-                    <!-- CASE 01: No.006498 -->
-                    <article class="case-card bg-white border border-slate-200 flex flex-col justify-between shadow-xs" data-category="gbr socket gingiva">
+                <!-- 全症例検索（主導線・高視認アクセント） ＆ 公式Instagram（副導線・ダークトーン） 1:1対称2カラム誘導バナー -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-10 md:mt-12 reveal-up">
+                    <!-- 主導線：全症例検索 -->
+                    <a href="https://www.nakamura-sika.net/implant-case/" class="bg-medical-600 hover:bg-medical-700 text-white border-l-4 border-champagne-300 p-6 sm:p-8 flex items-center justify-between transition-all shadow-[0_18px_40px_-10px_rgba(217,107,39,0.65)] group">
                         <div>
-                            <!-- 1つの統合比較ビジュアルフレーム -->
-                            <div class="relative border-b border-slate-200 bg-navy-950 overflow-hidden">
-                                <div class="aspect-[16/9] w-full overflow-hidden relative">
-                                    <img src="images/8.png" 
-                                         onerror="this.src='https://placehold.co/960x540/0B1726/C5A059?text=CASE+006498+%7C+BEFORE+%E2%86%92+AFTER'" 
-                                         alt="CASE 006498 上顎奥歯の破折 ソケットリフト・GBR・APF症例 治療前・治療後比較" 
-                                         width="960" height="540"
-                                         loading="lazy"
-                                         decoding="async"
-                                         class="w-full h-full object-cover">
-                                    <span class="absolute top-3 left-3 bg-navy-950/90 text-slate-200 font-en text-[10px] font-bold tracking-[0.2em] px-2.5 py-1 border border-white/20">BEFORE</span>
-                                    <span class="absolute top-3 right-3 bg-champagne-400 text-navy-950 font-en text-[10px] font-extrabold tracking-[0.2em] px-2.5 py-1">AFTER</span>
-                                </div>
+                            <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                                <span class="font-en text-[10px] sm:text-[11px] font-extrabold tracking-[0.25em] text-medical-100">ALL CASE ARCHIVES</span>
+                                <span class="bg-navy-950/25 text-white text-[10px] font-bold px-2.5 py-0.5 tracking-wider">条件指定で探せる</span>
                             </div>
-
-                            <div class="p-6 sm:p-7">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                                    <span class="font-en text-xs font-extrabold tracking-widest text-champagne-600">CASE No.006498</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">ソケットリフト</span>
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">GBR</span>
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">APF</span>
-                                    </div>
-                                </div>
-                                <h3 class="text-base sm:text-lg font-bold text-navy-950 mb-2">
-                                    <a href="https://www.nakamura-sika.net/implant-case/006498.php?karte=006498" class="hover:text-champagne-600 transition-colors">
-                                        上顎奥歯の破折｜ソケットリフト・GBR・APF症例
-                                    </a>
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                    抜歯後、ソケットリフトとGBRで骨量を増やして埋入し、APF（歯肉形成術）で清掃しやすい環境を整えました。
-                                </p>
-                            </div>
+                            <span class="text-base sm:text-xl font-bold tracking-wide block">年齢・本数・部位から全症例を検索する</span>
                         </div>
-
-                        <div class="px-6 sm:px-7 pb-6 sm:pb-7">
-                            <div class="bg-surface border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1">
-                                <div class="flex flex-wrap gap-x-4 gap-y-1 font-bold text-navy-950">
-                                    <span>費用：777,700円（税込）</span>
-                                    <span>期間・回数：13ヶ月（通院目安：10〜12回）</span>
-                                    <span>部位：上顎臼歯部（1本）</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 pt-1">リスク・副作用：術後の痛み・腫れ、治療期間の延長、感染・壊死、歯肉退縮等のリスクがあります。</p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- CASE 02: No.005930 -->
-                    <article class="case-card bg-white border border-slate-200 flex flex-col justify-between shadow-xs" data-category="gbr gingiva">
-                        <div>
-                            <div class="relative border-b border-slate-200 bg-navy-950 overflow-hidden">
-                                <div class="aspect-[16/9] w-full overflow-hidden relative">
-                                    <img src="images/9.png" 
-                                         onerror="this.src='https://placehold.co/960x540/0B1726/C5A059?text=CASE+005930+%7C+BEFORE+%E2%86%92+AFTER'" 
-                                         alt="CASE 005930 骨が少ない奥歯 GBR・APF症例 治療前・治療後比較" 
-                                         width="960" height="540"
-                                         loading="lazy"
-                                         decoding="async"
-                                         class="w-full h-full object-cover">
-                                    <span class="absolute top-3 left-3 bg-navy-950/90 text-slate-200 font-en text-[10px] font-bold tracking-[0.2em] px-2.5 py-1 border border-white/20">BEFORE</span>
-                                    <span class="absolute top-3 right-3 bg-champagne-400 text-navy-950 font-en text-[10px] font-extrabold tracking-[0.2em] px-2.5 py-1">AFTER</span>
-                                </div>
-                            </div>
-
-                            <div class="p-6 sm:p-7">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                                    <span class="font-en text-xs font-extrabold tracking-widest text-champagne-600">CASE No.005930</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">GBR（骨造成）</span>
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">APF（歯肉形成）</span>
-                                    </div>
-                                </div>
-                                <h3 class="text-base sm:text-lg font-bold text-navy-950 mb-2">
-                                    <a href="https://www.nakamura-sika.net/implant-case/005930.php?karte=005930" class="hover:text-champagne-600 transition-colors">
-                                        骨が少ない奥歯｜GBR同時埋入＋APF症例
-                                    </a>
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                    左下奥歯の欠損部にGBRとインプラント埋入を同時実施。治癒後にAPFを行い、長期安定性に配慮しました。
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="px-6 sm:px-7 pb-6 sm:pb-7">
-                            <div class="bg-surface border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1">
-                                <div class="flex flex-wrap gap-x-4 gap-y-1 font-bold text-navy-950">
-                                    <span>費用：693,000円（税込）</span>
-                                    <span>期間・回数：1年4ヶ月（通院目安：10〜12回）</span>
-                                    <span>部位：下顎臼歯部（1本）</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 pt-1">リスク・副作用：術後の痛み・腫れ、治療期間の延長、感染・壊死、歯肉退縮等のリスクがあります。</p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- CASE 03: No.001163 -->
-                    <article class="case-card bg-white border border-slate-200 flex flex-col justify-between shadow-xs" data-category="gbr gingiva">
-                        <div>
-                            <div class="relative border-b border-slate-200 bg-navy-950 overflow-hidden">
-                                <div class="aspect-[16/9] w-full overflow-hidden relative">
-                                    <img src="images/10.png" 
-                                         onerror="this.src='https://placehold.co/960x540/0B1726/C5A059?text=CASE+001163+%7C+GBR+%2B+FGG+%E6%AF%94%E8%BC%83%E7%97%87%E4%BE%8B'" 
-                                         alt="CASE 001163 骨造成・歯肉移植症例 治療前・治療後比較" 
-                                         width="960" height="540"
-                                         loading="lazy"
-                                         decoding="async"
-                                         class="w-full h-full object-cover">
-                                    <span class="absolute top-3 left-3 bg-navy-950/90 text-slate-200 font-en text-[10px] font-bold tracking-[0.2em] px-2.5 py-1 border border-white/20">BEFORE</span>
-                                    <span class="absolute top-3 right-3 bg-champagne-400 text-navy-950 font-en text-[10px] font-extrabold tracking-[0.2em] px-2.5 py-1">AFTER</span>
-                                </div>
-                            </div>
-
-                            <div class="p-6 sm:p-7">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                                    <span class="font-en text-xs font-extrabold tracking-widest text-champagne-600">CASE No.001163</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">GBR（骨造成）</span>
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">FGG（遊離歯肉移植）</span>
-                                    </div>
-                                </div>
-                                <h3 class="text-base sm:text-lg font-bold text-navy-950 mb-2">
-                                    <a href="https://www.nakamura-sika.net/implant-case/001163.php?karte=001163" class="hover:text-champagne-600 transition-colors">
-                                        骨と歯ぐきがともに少ない右下奥歯｜GBR＋歯肉移植症例
-                                    </a>
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                    骨量不足にはGBRを行い、さらにバリアとなる歯茎を再建するFGG（遊離歯肉移植術）を併用しました。
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="px-6 sm:px-7 pb-6 sm:pb-7">
-                            <div class="bg-surface border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1">
-                                <div class="flex flex-wrap gap-x-4 gap-y-1 font-bold text-navy-950">
-                                    <span>費用：776,700円（税込）</span>
-                                    <span>期間・回数：12ヶ月（通院目安：9〜11回）</span>
-                                    <span>部位：下顎臼歯部（1本）</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 pt-1">リスク・副作用：術後の疼痛・腫脹、治療期間の延長、感染・壊死、歯ぐき採取部の痛み等の可能性があります。</p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- CASE 04: No.001729 -->
-                    <article class="case-card bg-white border border-slate-200 flex flex-col justify-between shadow-xs" data-category="socket">
-                        <div>
-                            <div class="relative border-b border-slate-200 bg-navy-950 overflow-hidden">
-                                <div class="aspect-[16/9] w-full overflow-hidden relative">
-                                    <img src="images/11.png" 
-                                         onerror="this.src='https://placehold.co/960x540/0B1726/C5A059?text=CASE+001729+%7C+SOCKET+LIFT+%E6%AF%94%E8%BC%83%E7%97%87%E4%BE%8B'" 
-                                         alt="CASE 001729 ソケットリフト症例 治療前・治療後比較" 
-                                         width="960" height="540"
-                                         loading="lazy"
-                                         decoding="async"
-                                         class="w-full h-full object-cover">
-                                    <span class="absolute top-3 left-3 bg-navy-950/90 text-slate-200 font-en text-[10px] font-bold tracking-[0.2em] px-2.5 py-1 border border-white/20">BEFORE</span>
-                                    <span class="absolute top-3 right-3 bg-champagne-400 text-navy-950 font-en text-[10px] font-extrabold tracking-[0.2em] px-2.5 py-1">AFTER</span>
-                                </div>
-                            </div>
-
-                            <div class="p-6 sm:p-7">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                                    <span class="font-en text-xs font-extrabold tracking-widest text-champagne-600">CASE No.001729</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">ソケットリフト（上顎洞挙上術）</span>
-                                    </div>
-                                </div>
-                                <h3 class="text-base sm:text-lg font-bold text-navy-950 mb-2">
-                                    <a href="https://www.nakamura-sika.net/implant-case/001729.php?karte=001729" class="hover:text-champagne-600 transition-colors">
-                                        上顎奥歯の骨の厚みが薄い難症例｜ソケットリフト症例
-                                    </a>
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                    上顎洞までの距離が近い部位に対し、粘膜を保護しながら挙上して骨の厚みを確保し安全に埋入しました。
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="px-6 sm:px-7 pb-6 sm:pb-7">
-                            <div class="bg-surface border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1">
-                                <div class="flex flex-wrap gap-x-4 gap-y-1 font-bold text-navy-950">
-                                    <span>費用：656,700円（税込）</span>
-                                    <span>期間・回数：7ヶ月（通院目安：8〜10回）</span>
-                                    <span>部位：上顎臼歯部（1本）</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 pt-1">リスク・副作用：術後の疼痛・腫脹、上顎洞粘膜の穿孔・上顎洞炎、治療期間の延長等の可能性があります。</p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- CASE 05: No.002498 -->
-                    <article class="case-card bg-white border border-slate-200 flex flex-col justify-between shadow-xs" data-category="flapless">
-                        <div>
-                            <div class="relative border-b border-slate-200 bg-navy-950 overflow-hidden">
-                                <div class="aspect-[16/9] w-full overflow-hidden relative">
-                                    <img src="images/12.png" 
-                                         onerror="this.src='https://placehold.co/960x540/0B1726/C5A059?text=CASE+002498+%7C+FLAPLESS+%E6%AF%94%E8%BC%83%E7%97%87%E4%BE%8B'" 
-                                         alt="CASE 002498 フラップレス1回法症例 治療前・治療後比較" 
-                                         width="960" height="540"
-                                         loading="lazy"
-                                         decoding="async"
-                                         class="w-full h-full object-cover">
-                                    <span class="absolute top-3 left-3 bg-navy-950/90 text-slate-200 font-en text-[10px] font-bold tracking-[0.2em] px-2.5 py-1 border border-white/20">BEFORE</span>
-                                    <span class="absolute top-3 right-3 bg-champagne-400 text-navy-950 font-en text-[10px] font-extrabold tracking-[0.2em] px-2.5 py-1">AFTER</span>
-                                </div>
-                            </div>
-
-                            <div class="p-6 sm:p-7">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                                    <span class="font-en text-xs font-extrabold tracking-widest text-champagne-600">CASE No.002498</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">フラップレス1回法</span>
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">サージカルガイド</span>
-                                    </div>
-                                </div>
-                                <h3 class="text-base sm:text-lg font-bold text-navy-950 mb-2">
-                                    <a href="https://www.nakamura-sika.net/implant-case/002498.php?karte=002498" class="hover:text-champagne-600 transition-colors">
-                                        歯ぐきを大きく切らない低侵襲オペ｜フラップレス1回法症例
-                                    </a>
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                    十分な骨量と歯肉を確認したうえで、サージカルガイドを用いて切開・縫合を最小限に抑えた低侵襲オペを実施。
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="px-6 sm:px-7 pb-6 sm:pb-7">
-                            <div class="bg-surface border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1">
-                                <div class="flex flex-wrap gap-x-4 gap-y-1 font-bold text-navy-950">
-                                    <span>費用：571,000円（税込）</span>
-                                    <span>期間・回数：4ヶ月（通院目安：6〜8回）</span>
-                                    <span>部位：下顎臼歯部（1本）</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 pt-1">リスク・副作用：術後の軽度な痛み・腫れ、噛み合わせの微調整が必要になる場合があります。</p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- CASE 06: No.001174 -->
-                    <article class="case-card bg-white border border-slate-200 flex flex-col justify-between shadow-xs" data-category="gbr gingiva">
-                        <div>
-                            <div class="relative border-b border-slate-200 bg-navy-950 overflow-hidden">
-                                <div class="aspect-[16/9] w-full overflow-hidden relative">
-                                    <img src="images/13.png" 
-                                         onerror="this.src='https://placehold.co/960x540/0B1726/C5A059?text=CASE+001174+%7C+GBR+%2B+2+IMPLANTS+%E6%AF%94%E8%BC%83%E7%97%87%E4%BE%8B'" 
-                                         alt="CASE 001174 GBR・歯肉移植2本症例 治療前・治療後比較" 
-                                         width="960" height="540"
-                                         loading="lazy"
-                                         decoding="async"
-                                         class="w-full h-full object-cover">
-                                    <span class="absolute top-3 left-3 bg-navy-950/90 text-slate-200 font-en text-[10px] font-bold tracking-[0.2em] px-2.5 py-1 border border-white/20">BEFORE</span>
-                                    <span class="absolute top-3 right-3 bg-champagne-400 text-navy-950 font-en text-[10px] font-extrabold tracking-[0.2em] px-2.5 py-1">AFTER</span>
-                                </div>
-                            </div>
-
-                            <div class="p-6 sm:p-7">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                                    <span class="font-en text-xs font-extrabold tracking-widest text-champagne-600">CASE No.001174</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">GBR（骨造成）</span>
-                                        <span class="bg-champagne-50 text-navy-950 text-[11px] font-bold px-2.5 py-0.5 border border-champagne-200">歯肉移植</span>
-                                        <span class="bg-navy-950 text-champagne-300 text-[11px] font-bold px-2.5 py-0.5">2本埋入</span>
-                                    </div>
-                                </div>
-                                <h3 class="text-base sm:text-lg font-bold text-navy-950 mb-2">
-                                    <a href="https://www.nakamura-sika.net/implant-case/001174.php?karte=001174" class="hover:text-champagne-600 transition-colors">
-                                        左下ブリッジ破損で噛めない状態｜GBR・歯肉移植2本症例
-                                    </a>
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                    破損ブリッジ除去後、GBRと歯肉移植で顎堤を再建し2本埋入。入れ歯を避けてしっかり噛める環境を回復しました。
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="px-6 sm:px-7 pb-6 sm:pb-7">
-                            <div class="bg-surface border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1">
-                                <div class="flex flex-wrap gap-x-4 gap-y-1 font-bold text-navy-950">
-                                    <span>費用：1,290,200円（税込）</span>
-                                    <span>期間・回数：11ヶ月（通院目安：9〜11回）</span>
-                                    <span>部位：下顎臼歯部（2本）</span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 pt-1">リスク・副作用：術後の疼痛・腫脹、治療期間の延長、感染・組織壊死、歯肉退縮等の可能性があります。</p>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- 全症例検索＆Instagram誘導バナー -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 reveal-up">
-                    <a href="https://www.nakamura-sika.net/implant-case/" class="bg-navy-950 hover:bg-navy-900 text-white border border-champagne-400/30 p-6 sm:p-8 flex items-center justify-between transition-colors shadow-lg group">
-                        <div>
-                            <span class="font-en text-[10px] font-bold tracking-[0.25em] text-champagne-400 block mb-1">ALL CASE ARCHIVES</span>
-                            <span class="text-base sm:text-xl font-bold">年齢・本数・部位から全症例を検索する</span>
-                        </div>
-                        <span class="font-en text-2xl text-champagne-400 group-hover:translate-x-1 transition-transform">→</span>
+                        <span class="w-10 h-10 sm:w-11 sm:h-11 bg-white/15 group-hover:bg-white group-hover:text-medical-700 flex items-center justify-center font-en text-xl text-white group-hover:translate-x-1 transition-all shrink-0 ml-4">→</span>
                     </a>
-                    <a href="https://www.instagram.com/nakamura_dentalclinic_implant/" target="_blank" rel="noopener noreferrer" class="bg-medical-600 hover:bg-medical-700 text-white p-6 sm:p-8 flex items-center justify-between transition-colors shadow-lg group">
+
+                    <!-- 副導線：公式Instagram -->
+                    <a href="https://www.instagram.com/nakamura_dentalclinic_implant/" target="_blank" rel="noopener noreferrer" class="bg-navy-900/85 hover:bg-navy-900 text-slate-200 hover:text-white border border-white/15 hover:border-champagne-400/50 p-6 sm:p-8 flex items-center justify-between transition-all shadow-lg group">
                         <div>
-                            <span class="font-en text-[10px] font-bold tracking-[0.25em] text-medical-100 block mb-1">OFFICIAL INSTAGRAM</span>
-                            <span class="text-base sm:text-xl font-bold">公式Instagramで最新症例を見る</span>
+                            <span class="font-en text-[10px] sm:text-[11px] font-bold tracking-[0.25em] text-champagne-400 block mb-1.5">OFFICIAL INSTAGRAM</span>
+                            <span class="text-base sm:text-xl font-bold tracking-wide block">公式Instagramで最新症例を見る</span>
                         </div>
-                        <span class="font-en text-2xl group-hover:translate-x-1 transition-transform">→</span>
+                        <span class="font-en text-xl sm:text-2xl text-champagne-400 group-hover:translate-x-1.5 transition-transform shrink-0 ml-4">→</span>
                     </a>
                 </div>
+
+                <!-- 医療広告ガイドライン配慮の控えめ注記 -->
+                <p class="mt-6 text-[11px] text-slate-400 leading-relaxed reveal-up">
+                    ※掲載症例は当院での治療実績の一部です（自由診療／片顎1歯 基本費用目安 572,000円〜税抜・骨造成等の追加処置別途／標準期間目安 約4〜16ヶ月・通院6〜12回）。主なリスク・副作用：術後の腫れ・痛み・出血・感染・治療期間の延長等。各症例の個別費用・期間・リスク詳細は症例一覧ページにてご確認いただけます。
+                </p>
+
             </div>
         </section>
 
@@ -2478,32 +2571,6 @@
                             }
                         }
                     }
-                });
-            });
-
-            /* 2. オペ種類別 症例フィルタータブ */
-            const filterTabs = document.querySelectorAll('.case-tab');
-            const caseCards = document.querySelectorAll('.case-card');
-
-            filterTabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    const filter = tab.getAttribute('data-filter');
-
-                    filterTabs.forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
-
-                    caseCards.forEach(card => {
-                        const categories = card.getAttribute('data-category').split(' ');
-                        if (filter === 'all' || categories.includes(filter)) {
-                            card.style.display = 'flex';
-                            const lazyImg = card.querySelector('img[loading="lazy"]');
-                            if (lazyImg) {
-                                lazyImg.loading = 'eager';
-                            }
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
                 });
             });
 
